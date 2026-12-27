@@ -34,17 +34,27 @@ KhoyaPaya brings lost and found reports into one place. Instead of relying entir
 
 An AI suggestion is not proof of ownership. The final handover should happen only after appropriate verification.
 
-## Proposed Tech Stack
+## Tech Stack
 
-| Layer | Technology |
+| Component | Technology |
 | --- | --- |
-| Frontend | React, Tailwind CSS |
-| Backend | Node.js |
-| Database | SQLite |
-| AI | OpenAI API |
+| Frontend | React + TypeScript |
+| Styling | Tailwind CSS |
+| Frontend build tool | Vite |
+| Backend | Serverpod (Dart) |
+| Database | PostgreSQL |
+| Item matching | OpenAI API |
+| Hosting | Serverpod Cloud |
 | Version control | Git & GitHub |
 
-The stack may evolve during the buildathon to keep the MVP as simple and reliable as possible.
+## Deployment Plan
+
+The buildathon requires deployment on **Serverpod Cloud**. KhoyaPaya will serve the React app and its REST API from the same Serverpod project, so students and judges can open the demo in a browser.
+
+1. Build the React frontend with Vite and include the compiled files in the Serverpod web server's deployment package.
+2. Create a Serverpod Cloud project with PostgreSQL enabled. Store the OpenAI API key as a server-side secret.
+3. Deploy the frontend and backend together. Check that the live site loads and that the browser can reach the API.
+4. Test the full flow on the live site using sample reports. Check that reports persist after a refresh, review a suggested match, and complete a claim before sharing the demo link.
 
 ## Example
 
@@ -58,13 +68,14 @@ The matching system should recognize that both reports could describe the same i
 
 - [x] Define the problem and MVP scope
 - [x] Initialize the GitHub repository and documentation
+- [ ] Deploy a minimal React page and test an API request on Serverpod Cloud
 - [ ] Build the responsive user interface
 - [ ] Implement lost and found reporting
-- [ ] Add persistent report storage
+- [ ] Store reports in PostgreSQL
 - [ ] Integrate AI-powered matching
 - [ ] Implement the claim verification flow
-- [ ] Test the end-to-end experience
-- [ ] Deploy the MVP and add the demo link
+- [ ] Deploy the MVP to Serverpod Cloud and test the live reporting, matching, and claim flows
+- [ ] Add the verified demo link to this README
 
 ## Privacy and Safety
 
